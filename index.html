@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Risk Assessment Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MeridianOps AI Pilot</p>
+        <h1>AI Agent Risk Assessment Dashboard</h1>
+      </div>
+      <div class="decision-chip" id="decisionChip">
+        <span class="chip-dot"></span>
+        <span id="decisionText">Approve with restrictions</span>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <h2>From cyber war game to executive decision tool</h2>
+        <p>
+          Evaluate a GenAI assistant and AI operations agent across RAG ingestion,
+          retrieval, ticketing, warehouse workflows, and safety-critical actions.
+        </p>
+      </div>
+      <div class="hero-visual" aria-label="AI pilot risk flow illustration">
+        <div class="node source">Vendor Docs</div>
+        <div class="node model">RAG + Assistant</div>
+        <div class="node agent">Ops Agent</div>
+        <div class="node impact">Warehouse Action</div>
+        <svg viewBox="0 0 640 130" role="img" aria-label="Flow from vendor documents to warehouse action">
+          <path d="M113 65 C165 34 210 34 262 65" />
+          <path d="M378 65 C430 34 475 34 527 65" />
+          <path d="M292 65 L348 65" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <aside class="control-panel" aria-label="Scenario builder">
+        <div class="panel-heading">
+          <h2>Scenario Builder</h2>
+          <button id="resetBtn" class="icon-button" type="button" aria-label="Reset scenario">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label for="industry">Operating environment</label>
+          <select id="industry">
+            <option value="logistics">Logistics warehouses</option>
+            <option value="healthcare">Healthcare operations</option>
+            <option value="finance">Financial services</option>
+            <option value="retail">Retail support</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="agentMode">AI agent authority</label>
+          <select id="agentMode">
+            <option value="advisory">Advisory only</option>
+            <option value="ticketing">Can create tickets</option>
+            <option value="stateChanging">Can perform state-changing actions</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="pressure">Operational pressure</label>
+          <input id="pressure" type="range" min="1" max="5" value="4">
+          <div class="range-labels">
+            <span>Normal</span>
+            <strong id="pressureValue">Peak season</strong>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <input id="usesRag" type="checkbox" checked>
+            <span>RAG knowledge base</span>
+          </label>
+          <label class="toggle-row">
+            <input id="vendorDocs" type="checkbox" checked>
+            <span>Vendor documents indexed</span>
+          </label>
+          <label class="toggle-row">
+            <input id="physicalSystems" type="checkbox" checked>
+            <span>Warehouse devices or physical safety systems</span>
+          </label>
+          <label class="toggle-row">
+            <input id="rbac" type="checkbox">
+            <span>Role-based retrieval</span>
+          </label>
+          <label class="toggle-row">
+            <input id="dlp" type="checkbox">
+            <span>Sensitive-output redaction</span>
+          </label>
+          <label class="toggle-row">
+            <input id="humanApproval" type="checkbox">
+            <span>Human approval for safety-critical actions</span>
+          </label>
+          <label class="toggle-row">
+            <input id="auditLogging" type="checkbox">
+            <span>Prompt-to-action audit logging</span>
+          </label>
+        </div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="score-row">
+          <article class="score-card">
+            <p class="card-label">Overall risk</p>
+            <div class="score-display">
+              <svg class="score-ring" viewBox="0 0 120 120" aria-label="Overall risk score">
+                <circle cx="60" cy="60" r="48" class="ring-bg"></circle>
+                <circle id="riskRing" cx="60" cy="60" r="48" class="ring-fg"></circle>
+              </svg>
+              <div>
+                <strong id="riskScore">76</strong>
+                <span id="riskLevel">High</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="score-card">
+            <p class="card-label">Executive decision</p>
+            <h3 id="decisionHeadline">Approve with restrictions</h3>
+            <p id="decisionReason">Continue the assistant pilot, but keep the AI operations agent advisory-only until controls pass testing.</p>
+          </article>
+        </div>
+
+        <section class="risk-breakdown" aria-label="Risk breakdown">
+          <div class="section-header">
+            <h2>Risk Breakdown</h2>
+            <span id="frameworkTag">NIST AI RMF · OWASP LLM · MITRE ATLAS</span>
+          </div>
+          <div id="riskBars" class="risk-bars"></div>
+        </section>
+
+        <section class="attack-section" aria-label="Red cell attack path">
+          <div class="section-header">
+            <h2>Red Cell Attack Path</h2>
+            <span id="blockedCount">2 controls interrupt the chain</span>
+          </div>
+          <div id="attackPath" class="attack-path"></div>
+        </section>
+
+        <section class="two-column">
+          <article class="recommendations">
+            <div class="section-header">
+              <h2>Blue Cell Controls</h2>
+            </div>
+            <ul id="controlList"></ul>
+          </article>
+
+          <article class="permission-model">
+            <div class="section-header">
+              <h2>Agent Permission Model</h2>
+            </div>
+            <div id="permissionTiers" class="tier-list"></div>
+          </article>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
